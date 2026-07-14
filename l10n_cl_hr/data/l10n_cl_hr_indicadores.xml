@@ -341,5 +341,69 @@
             <field name="tope_mensual_apv">50</field>
             <field name="ipc">0</field>
         </record>
+
+        <!-- NOTE: the records above (Jan-Jun 2018) are the module's original demo/seed
+             data and are left untouched for reference. The record below is current as of
+             July 2026. UF is set to the value at time of writing (1 July 2026); always
+             confirm the day-of-payment UF, and re-run hr.indicadores.update_document()
+             (or check spensiones.cl and sii.cl) before closing a real payroll period. -->
+        <record id="hr_indicadores_julio_2026" model="hr.indicadores">
+            <field name="month">7</field>
+            <field name="year">2026</field>
+            <field name="name">Julio 2026</field>
+            <field name="uf">39900.0</field>
+            <field name="utm">71506</field>
+            <field name="uta">858072</field>
+            <field name="sueldo_minimo">553553</field>
+            <field name="sueldo_minimo_otro">412938</field>
+            <field name="tope_imponible_afp">90.0</field>
+            <field name="tope_imponible_ips">90.0</field>
+            <field name="tope_imponible_salud">7</field>
+            <field name="tope_imponible_seguro_cesantia">135.2</field>
+            <field name="fonasa">6.40</field>
+            <field name="mutual_seguridad">0.95</field>
+            <field name="mutual_seguridad_bool">True</field>
+            <field name="isl">0.93</field>
+            <field name="pensiones_ips">18.84</field>
+            <field name="contrato_plazo_fijo_empleador">3.0</field>
+            <field name="contrato_plazo_fijo_trabajador">0</field>
+            <field name="contrato_plazo_indefinido_trabajador">0.6</field>
+            <field name="contrato_plazo_indefinido_empleador">2.4</field>
+            <field name="contrato_plazo_indefinido_empleador_otro">0.8</field>
+            <field name="contrato_plazo_indefinido_trabajador_otro">0.6</field>
+            <!-- AFP total rates = 10% obligatorio + comisión vigente por AFP.
+                 Verify against spensiones.cl before payroll close; commissions only
+                 change with each biennial licitación, but double-check periodically. -->
+            <field name="tasa_afp_capital">11.44</field>
+            <field name="tasa_afp_cuprum">11.44</field>
+            <field name="tasa_afp_habitat">11.27</field>
+            <field name="tasa_afp_planvital">11.16</field>
+            <field name="tasa_afp_provida">11.45</field>
+            <field name="tasa_afp_modelo">10.58</field>
+            <field name="tasa_afp_uno">10.49</field>
+            <!-- SIS became a single rate unified across all AFPs by law (no longer
+                 AFP/gender-differentiated). Set every tasa_sis_* field to the same
+                 current value (1.62% since abr-2026) until the model is refactored
+                 to hold one unified field. -->
+            <field name="tasa_sis_capital">1.62</field>
+            <field name="tasa_sis_cuprum">1.62</field>
+            <field name="tasa_sis_habitat">1.62</field>
+            <field name="tasa_sis_planvital">1.62</field>
+            <field name="tasa_sis_provida">1.62</field>
+            <field name="tasa_sis_modelo">1.62</field>
+            <field name="tasa_sis_uno">1.62</field>
+            <field name="tasa_adicional_ley21735">1.0</field>
+            <field name="tope_anual_apv">600</field>
+            <field name="tope_mensual_apv">50</field>
+            <field name="asignacion_familiar_primer">649039</field>
+            <field name="asignacion_familiar_segundo">947990</field>
+            <field name="asignacion_familiar_tercer">1478390</field>
+            <field name="asignacion_familiar_monto_a">22601</field>
+            <field name="asignacion_familiar_monto_b">13870</field>
+            <field name="asignacion_familiar_monto_c">4390</field>
+            <field name="caja_compensacion">0.60</field>
+            <field name="deposito_convenido">900</field>
+            <field name="ipc">0.4</field>
+        </record>
     </data>                               
 </odoo>     

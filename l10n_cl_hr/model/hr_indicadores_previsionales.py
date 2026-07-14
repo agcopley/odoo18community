@@ -67,6 +67,12 @@ class HrIndicadoresPrevisionales(models.Model):
     fonasa = fields.Float('Fonasa', help="Fonasa")
     mutual_seguridad = fields.Float(
         'Mutualidad', help="Mutual de Seguridad")
+    tasa_adicional_ley21735 = fields.Float(
+        'Cotización Adicional Ley 21.735',
+        help="Aporte adicional del empleador establecido por la Reforma "
+             "Previsional (Ley 21.735), vigente desde agosto de 2025. "
+             "Parte a cuenta individual y parte a fondo solidario; la tasa "
+             "total sube gradualmente hasta 2033 -- actualizar cada año.")
     isl = fields.Float(
         'ISL', help="Instituto de Seguridad Laboral")
     pensiones_ips = fields.Float(
