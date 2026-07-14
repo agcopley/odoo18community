@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_payslip_employees_exclusion" model="ir.ui.view">
+        <field name="name">hr.payslip.employees.exclusion</field>
+        <field name="model">hr.payslip.employees</field>
+        <field name="inherit_id" ref="payroll.view_hr_payslip_by_employees"/>
+        <field name="arch" type="xml">
+            <field name="employee_ids" position="after">
+                <field name="excluded_employee_ids"
+                       readonly="True"
+                       widget="many2many_tags"
+                       invisible="not excluded_employee_ids"/>
+            </field>
+        </field>
+    </record>
+</odoo>

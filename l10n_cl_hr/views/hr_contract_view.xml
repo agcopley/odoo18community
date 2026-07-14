@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_contract_chile_view" model="ir.ui.view">
+        <field name="name">hr.contract.chile.view</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="payroll_account.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='top_info_right']" position="after">
+                <group string="Asignaciones Chile">
+                    <field name="colacion"/>
+                    <field name="movilizacion"/>
+                    <field name="viatico_santiago"/>
+                    <field name="anticipo_sueldo"/>
+                    <field name="gratificacion_legal"/>
+                    <field name="otros_imp"/>
+                    <field name="otro_no_imp"/>
+                </group>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Carga Familiar" name="chilean_family_allowance">
+                    <group><field name="carga_familiar"/><field name="carga_familiar_maternal"/><field name="carga_familiar_invalida"/></group>
+                </page>
+                <page string="Salud" name="chilean_health">
+                    <group>
+                        <group string="Institución de Salud">
+                            <field name="isapre_id"/>
+                            <field name="isapre_moneda"/>
+                            <field name="isapre_cotizacion_uf"/>
+                            <field name="isapre_fun"/>
+                            <field name="isapre_cuenta_propia"/>
+                        </group>
+                        <group string="Seguro Complementario">
+                            <field name="seguro_complementario_id"/>
+                            <field name="seguro_complementario_moneda"/>
+                            <field name="seguro_complementario"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Fondos de Pensión" name="chilean_pension">
+                    <group>
+                        <group string="AFP"><field name="pension"/><field name="sin_afp"/><field name="sin_afp_sis"/><field name="afp_id" invisible="pension" required="not pension"/></group>
+                        <group string="APV"><field name="apv_id"/><field name="aporte_voluntario_moneda"/><field name="aporte_voluntario"/><field name="forma_pago_apv"/></group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

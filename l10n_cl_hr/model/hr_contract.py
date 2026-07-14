@@ -1,0 +1,35 @@
+from odoo import fields, models
+
+
+class HrContract(models.Model):
+    _inherit = "hr.contract"
+
+    afp_id = fields.Many2one("hr.afp", string="AFP")
+    anticipo_sueldo = fields.Float("Anticipo de Sueldo", help="Anticipo de sueldo realizado contablemente")
+    carga_familiar = fields.Integer("Carga Simple", help="Cargas para asignación familiar simple")
+    carga_familiar_maternal = fields.Integer("Carga Maternal", help="Cargas para asignación familiar maternal")
+    carga_familiar_invalida = fields.Integer("Carga Inválida", help="Cargas para asignación familiar inválida")
+    colacion = fields.Float("Asig. Colación")
+    isapre_id = fields.Many2one("hr.isapre", string="Institución de salud")
+    isapre_cotizacion_uf = fields.Float("Cotización", digits=(16, 4), help="Cotización pactada")
+    isapre_fun = fields.Char("Número de FUN")
+    isapre_cuenta_propia = fields.Boolean("Isapre Cuenta Propia")
+    movilizacion = fields.Float("Asig. Movilización")
+    mutual_seguridad = fields.Boolean("Mutual Seguridad", default=True)
+    otro_no_imp = fields.Float("Otros No Imponible")
+    otros_imp = fields.Float("Otros Imponible")
+    pension = fields.Boolean("Pensionado")
+    sin_afp = fields.Boolean("No Calcula AFP")
+    sin_afp_sis = fields.Boolean("No Calcula AFP SIS")
+    seguro_complementario_id = fields.Many2one("hr.seguro.complementario", string="Seguro complementario")
+    seguro_complementario = fields.Float("Cotización Seguro Complementario")
+    viatico_santiago = fields.Float("Asig. Viático")
+    complete_name = fields.Char(related="employee_id.firstname", readonly=True)
+    last_name = fields.Char(related="employee_id.last_name", readonly=True)
+    gratificacion_legal = fields.Boolean("Gratificación L. Manual")
+    isapre_moneda = fields.Selection([("uf", "UF"), ("clp", "Pesos")], "Tipo de Moneda", default="uf")
+    apv_id = fields.Many2one("hr.apv", string="Institución APV")
+    aporte_voluntario = fields.Float("Ahorro Previsional Voluntario (APV)")
+    aporte_voluntario_moneda = fields.Selection([("uf", "UF"), ("clp", "Pesos")], "Tipo de Moneda", default="uf")
+    forma_pago_apv = fields.Selection([("1", "Directa"), ("2", "Indirecta")], "Forma de Pago", default="1")
+    seguro_complementario_moneda = fields.Selection([("uf", "UF"), ("clp", "Pesos")], "Tipo de Moneda", default="uf")

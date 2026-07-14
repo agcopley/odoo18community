@@ -1,0 +1,23 @@
+{
+    "name": "APIUX Contract Annexes",
+    "summary": "Versioned employee contract annexes with scheduled application",
+    "version": "18.0.1.0.0",
+    "category": "Human Resources/Contracts",
+    "author": "APIUX, Andrew Copley, Odoo Community contributors",
+    "website": "https://github.com/agcopley/odoov8prod",
+    "license": "AGPL-3",
+    "depends": ["hr_contract", "mail"],
+    "data": [
+        "security/hr_contract_annex_security.xml",
+        "security/ir.model.access.csv",
+        "data/hr_contract_annex_sequence.xml",
+        "data/hr_contract_annex_cron.xml",
+        "views/hr_contract_annex_views.xml",
+        "views/hr_contract_views.xml",
+        "wizard/hr_contract_annex_wizard_views.xml",
+        "report/hr_contract_annex_report.xml",
+    ],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

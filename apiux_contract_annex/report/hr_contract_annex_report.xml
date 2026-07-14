@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_hr_contract_annex_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="annex">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Contract Annex</h2>
+                        <p class="text-center">
+                            <strong>Status:</strong> <span t-field="annex.state"/>
+                        </p>
+                        <p>
+                            In <span t-field="annex.company_id.city"/>, on
+                            <span t-field="annex.effective_date"/>, the employer
+                            <strong t-field="annex.company_id.name"/> and employee
+                            <strong t-field="annex.employee_id.name"/> agree to amend
+                            contract <strong t-field="annex.contract_id.name"/> for the
+                            following reason:
+                            <strong t-field="annex.motive"/>.
+                        </p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr><th>Term</th><th>Previous value</th><th>New value</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-if="annex.change_wage">
+                                    <td>Monthly wage</td>
+                                    <td><span t-field="annex.old_wage"/></td>
+                                    <td><span t-field="annex.new_wage"/></td>
+                                </tr>
+                                <tr t-if="annex.change_job">
+                                    <td>Job position</td>
+                                    <td><span t-field="annex.old_job_id"/></td>
+                                    <td><span t-field="annex.new_job_id"/></td>
+                                </tr>
+                                <tr t-if="annex.change_schedule">
+                                    <td>Working schedule</td>
+                                    <td><span t-field="annex.old_resource_calendar_id"/></td>
+                                    <td><span t-field="annex.new_resource_calendar_id"/></td>
+                                </tr>
+                                <tr t-if="annex.change_contract_type">
+                                    <td>Contract type</td>
+                                    <td><span t-field="annex.old_contract_type_id"/></td>
+                                    <td><span t-field="annex.new_contract_type_id"/></td>
+                                </tr>
+                                <tr t-if="annex.change_end_date">
+                                    <td>Contract end date</td>
+                                    <td><span t-field="annex.old_end_date"/></td>
+                                    <td>
+                                        <span t-if="annex.make_indefinite">Indefinite</span>
+                                        <span t-else="" t-field="annex.new_end_date"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div t-if="annex.notes" class="mt-3">
+                            <strong>Additional terms</strong>
+                            <div t-field="annex.notes"/>
+                        </div>
+                        <p class="mt-4">
+                            All terms of the original employment contract that are not
+                            expressly changed by this annex remain in force.
+                        </p>
+                        <div class="row mt-5">
+                            <div class="col-5 text-center border-top">Employer</div>
+                            <div class="col-2"/>
+                            <div class="col-5 text-center border-top">Employee</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_hr_contract_annex" model="ir.actions.report">
+        <field name="name">Contract Annex</field>
+        <field name="model">hr.contract.annex</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">apiux_contract_annex.report_hr_contract_annex_document</field>
+        <field name="report_file">apiux_contract_annex.report_hr_contract_annex_document</field>
+        <field name="binding_model_id" ref="model_hr_contract_annex"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Contract Annex - %s' % object.name</field>
+    </record>
+</odoo>

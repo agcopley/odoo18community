@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_payslip_self_service" model="res.groups">
+        <field name="name">Employee Payslip Self-Service</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_employee_own_published_payslips" model="ir.rule">
+        <field name="name">Employees: own published payslips</field>
+        <field name="model_id" ref="payroll.model_hr_payslip"/>
+        <field name="groups" eval="[(4, ref('apiux_payslip_publication.group_payslip_self_service'))]"/>
+        <field name="domain_force">[('employee_user_id', '=', user.id), ('payslip_visible', '=', True)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_employee_own_payslip_lines" model="ir.rule">
+        <field name="name">Employees: lines of own published payslips</field>
+        <field name="model_id" ref="payroll.model_hr_payslip_line"/>
+        <field name="groups" eval="[(4, ref('apiux_payslip_publication.group_payslip_self_service'))]"/>
+        <field name="domain_force">[('slip_id.employee_user_id', '=', user.id), ('slip_id.payslip_visible', '=', True)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

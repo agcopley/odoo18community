@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_payslip_run_form_publication" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.publication</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="payroll_account.hr_payslip_run_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="inside">
+                <button name="action_publish_payslips"
+                        type="object"
+                        string="Publish Payslips"
+                        class="btn-primary"
+                        groups="payroll.group_payroll_user"
+                        invisible="payslip_visible or not slip_ids"/>
+                <button name="action_unpublish_payslips"
+                        type="object"
+                        string="Unpublish Payslips"
+                        groups="payroll.group_payroll_user"
+                        invisible="not has_published_payslips"/>
+            </xpath>
+            <field name="credit_note" position="after">
+                <field name="payslip_employee_exclude" readonly="state != 'draft'"/>
+                <field name="payslip_visible" readonly="True"/>
+                <field name="has_published_payslips" invisible="True"/>
+            </field>
+        </field>
+    </record>
+</odoo>

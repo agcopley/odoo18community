@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_payslip_run_form_inherit" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.chile</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="payroll_account.hr_payslip_run_view_form"/>
+        <field name="arch" type="xml">
+            <field name="credit_note" position="after">
+                <field name="indicadores_id" readonly="state != 'draft'"/>
+                <field name="movimientos_personal" readonly="state != 'draft'"/>
+            </field>
+        </field>
+    </record>
+</odoo>

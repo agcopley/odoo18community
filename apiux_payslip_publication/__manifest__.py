@@ -1,0 +1,26 @@
+{
+    "name": "APIUX Payslip Publication",
+    "summary": "Publish employee payslips and generate password-protected PDFs",
+    "version": "18.0.1.0.0",
+    "category": "Human Resources/Payroll",
+    "author": "APIUX, Andrew Copley, Odoo Community contributors",
+    "website": "https://github.com/agcopley/odoov8prod",
+    "license": "AGPL-3",
+    "depends": [
+        "l10n_cl_hr",
+        "payroll_account",
+    ],
+    "data": [
+        "security/payslip_security.xml",
+        "security/ir.model.access.csv",
+        "views/hr_employee_views.xml",
+        "views/hr_payslip_views.xml",
+        "views/hr_payslip_run_views.xml",
+        "views/hr_payslip_employees_views.xml",
+        "report/payslip_report.xml",
+        "views/payslip_self_service_views.xml",
+    ],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

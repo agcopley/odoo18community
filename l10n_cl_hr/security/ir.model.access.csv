@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_indicadores_manager,hr.indicadores manager,model_hr_indicadores,payroll.group_payroll_manager,1,1,1,1
+access_hr_indicadores_user,hr.indicadores user,model_hr_indicadores,payroll.group_payroll_user,1,0,0,0
+access_hr_isapre,hr.isapre,model_hr_isapre,payroll.group_payroll_manager,1,1,1,1
+access_hr_afp,hr.afp,model_hr_afp,payroll.group_payroll_manager,1,1,1,1
+access_hr_type_employee,hr.type.employee,model_hr_type_employee,payroll.group_payroll_manager,1,1,1,1
+access_hr_mutual,hr.mutual,model_hr_mutual,payroll.group_payroll_manager,1,1,1,1
+access_hr_ccaf,hr.ccaf,model_hr_ccaf,payroll.group_payroll_manager,1,1,1,1
+access_hr_seguro_complementario,hr.seguro.complementario,model_hr_seguro_complementario,payroll.group_payroll_manager,1,1,1,1
+access_hr_apv,hr.apv,model_hr_apv,payroll.group_payroll_manager,1,1,1,1
+access_hr_salary_employee_month,hr.salary.employee.month,model_hr_salary_employee_month,payroll.group_payroll_user,1,1,1,1
+access_wizard_export_csv_previred,wizard.export.csv.previred,model_wizard_export_csv_previred,payroll.group_payroll_user,1,1,1,1

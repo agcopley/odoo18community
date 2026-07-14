@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_contract_annex_user,hr.contract.annex user,model_hr_contract_annex,hr_contract.group_hr_contract_manager,1,1,1,0
+access_hr_contract_annex_manager,hr.contract.annex manager,model_hr_contract_annex,hr.group_hr_manager,1,1,1,1
+access_hr_contract_annex_wizard,hr.contract.annex wizard,model_hr_contract_annex_wizard,hr_contract.group_hr_contract_manager,1,1,1,1

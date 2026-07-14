@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_payslip_form_publication" model="ir.ui.view">
+        <field name="name">hr.payslip.form.publication</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll_account.hr_payslip_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="inside">
+                <button name="action_publish_to_employee"
+                        type="object"
+                        string="Publish"
+                        class="btn-primary"
+                        groups="payroll.group_payroll_user"
+                        invisible="payslip_visible"/>
+                <button name="action_unpublish_from_employee"
+                        type="object"
+                        string="Unpublish"
+                        groups="payroll.group_payroll_user"
+                        invisible="not payslip_visible"/>
+                <button name="action_print_protected_payslip"
+                        type="object"
+                        string="Protected PDF"
+                        groups="payroll.group_payroll_user"
+                        invisible="not payslip_visible"/>
+            </xpath>
+            <field name="paid" position="after">
+                <field name="payslip_visible" readonly="True"/>
+                <field name="previous_taxable_payslip_id" readonly="True"/>
+                <field name="previous_taxable_base" readonly="True"/>
+            </field>
+        </field>
+    </record>
+</odoo>

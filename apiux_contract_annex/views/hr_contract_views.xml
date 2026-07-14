@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_contract_form_annex" model="ir.ui.view">
+        <field name="name">hr.contract.form.annex</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="inside">
+                <button name="action_create_annex"
+                        type="object"
+                        string="Create Annex"
+                        class="btn-secondary"
+                        groups="hr_contract.group_hr_contract_manager"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_annexes"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-files-o"
+                        groups="hr_contract.group_hr_contract_manager">
+                    <field name="annex_count" widget="statinfo" string="Annexes"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Annexes" name="apiux_contract_annexes" groups="hr_contract.group_hr_contract_manager">
+                    <field name="annex_ids" readonly="True">
+                        <list create="0" edit="0" delete="0">
+                            <field name="name"/>
+                            <field name="effective_date"/>
+                            <field name="motive"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

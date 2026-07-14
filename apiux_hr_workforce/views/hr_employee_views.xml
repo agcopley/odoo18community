@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_apiux_workforce" model="ir.ui.view">
+        <field name="name">hr.employee.form.apiux.workforce</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="inside">
+                <button name="action_mark_unlinked"
+                        type="object"
+                        string="Mark Unlinked"
+                        invisible="employee_unlinked"
+                        groups="hr.group_hr_user"/>
+                <button name="action_mark_linked"
+                        type="object"
+                        string="Mark Linked"
+                        invisible="not employee_unlinked"
+                        groups="hr.group_hr_user"/>
+                <button name="action_mark_resigned"
+                        type="object"
+                        string="Mark Resigned"
+                        invisible="employee_resigned"
+                        groups="hr.group_hr_user"/>
+                <button name="action_clear_resigned"
+                        type="object"
+                        string="Clear Resigned"
+                        invisible="not employee_resigned"
+                        groups="hr.group_hr_manager"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="APIUX Workforce" name="apiux_workforce" groups="hr.group_hr_user">
+                    <group>
+                        <group string="Workforce">
+                            <field name="workforce_type"/>
+                            <field name="is_outsourcing" readonly="True"/>
+                            <field name="account_executive_id"
+                                   invisible="workforce_type != 'outsourcing'"
+                                   required="workforce_type == 'outsourcing'"/>
+                            <field name="employee_unlinked" readonly="True"/>
+                            <field name="employee_resigned" readonly="True"/>
+                        </group>
+                        <group string="Induction and AFP">
+                            <field name="employee_induction"/>
+                            <field name="date_employee_induction"
+                                   invisible="not employee_induction"
+                                   required="employee_induction"/>
+                            <field name="afp_months"/>
+                        </group>
+                    </group>
+                    <group string="Contract Continuity">
+                        <field name="continuous_entry_date" readonly="True"/>
+                        <field name="has_contract_end_date" readonly="True"/>
+                        <field name="current_contract_end_date" readonly="True"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
