@@ -597,10 +597,10 @@ elif payslip.indicadores_id.utm*90 &gt; TRIBU:
  result = TRIBU*0.23-(payslip.indicadores_id.utm*11.14)
 elif payslip.indicadores_id.utm*120 &gt; TRIBU:
  result = TRIBU*0.304-(payslip.indicadores_id.utm*17.80)
-elif payslip.indicadores_id.utm*150 &gt; TRIBU:
+elif payslip.indicadores_id.utm*310 &gt; TRIBU:
  result = TRIBU*0.355-(payslip.indicadores_id.utm*23.92)
 else:
- result = TRIBU*0.40-(payslip.indicadores_id.utm*30.67)</field>
+ result = TRIBU*0.40-(payslip.indicadores_id.utm*37.42)</field>
 <field name="register_id" ref="contrib_register_sii"/>
 
         </record>
@@ -718,9 +718,14 @@ try:
  IS = round(ISL)
 except:
  IS = 0
-    
 
-result = round(SECEEMP) + round(SIS) + round(MUT) + round(SC) + round(IS)</field>
+try:
+ A21735 = round(ADIC21735)
+except:
+ A21735 = 0
+
+
+result = round(SECEEMP) + round(SIS) + round(MUT) + round(SC) + round(IS) + round(A21735)</field>
         </record>
 
 
@@ -751,6 +756,23 @@ elif TOTIM &gt;=round(payslip.indicadores_id.tope_imponible_afp*payslip.indicado
      result = round(payslip.indicadores_id.tope_imponible_afp*payslip.indicadores_id.uf) * payslip.indicadores_id.isl /100
 else:
      result = round(round(TOTIM)*payslip.indicadores_id.isl /100)</field>
+            <field name="register_id" ref="contrib_register_previred"/>
+        </record>
+
+        <record id="hr_rule_46" model="hr.salary.rule">
+            <field name="name">COTIZACION ADICIONAL LEY 21.735</field>
+            <field name="sequence" eval="29"/>
+            <field name="code">ADIC21735</field>
+            <field name="category_id" ref="COMP"/>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">if contract.contract_type_id.name == 'Sueldo Empresarial':
+     result = 0
+elif TOTIM &gt;=round(payslip.indicadores_id.tope_imponible_afp*payslip.indicadores_id.uf):
+     result = round(payslip.indicadores_id.tope_imponible_afp*payslip.indicadores_id.uf) * payslip.indicadores_id.tasa_adicional_ley21735 /100
+else:
+     result = round(round(TOTIM)*payslip.indicadores_id.tasa_adicional_ley21735 /100)</field>
             <field name="register_id" ref="contrib_register_previred"/>
         </record>
 
@@ -819,7 +841,7 @@ else:
             <field name="name">Codigo del Trabajo</field>
             <field name="code">Codigo del Trabajo de Chile</field>
             <field name="parent_id"/>
-            <field eval="[(6, 0, [ref('hr_rule_1'), ref('hr_rule_2'),ref('hr_rule_3'),ref('hr_rule_4'),ref('hr_rule_5'),ref('hr_rule_6'),ref('hr_rule_7'),ref('hr_rule_8'),ref('hr_rule_9'),ref('hr_rule_10'),ref('hr_rule_11'),ref('hr_rule_12'),ref('hr_rule_13'),ref('hr_rule_14'),ref('hr_rule_15'),ref('hr_rule_16'),ref('hr_rule_17'),ref('hr_rule_18'),ref('hr_rule_19'),ref('hr_rule_20'),ref('hr_rule_21'),ref('hr_rule_22'),ref('hr_rule_23'),ref('hr_rule_24'),ref('hr_rule_25'),ref('hr_rule_26'),ref('hr_rule_27'),ref('hr_rule_28'),ref('hr_rule_33'),ref('hr_rule_34'),ref('hr_rule_35'),ref('hr_rule_36'),ref('hr_rule_37'),ref('hr_rule_38'),ref('hr_rule_38_1'),ref('hr_rule_38_2'),ref('hr_rule_39'),ref('hr_rule_40'),ref('hr_rule_41'),ref('hr_rule_42'),ref('hr_rule_43'),ref('hr_rule_44'),ref('hr_rule_45')])]" name="rule_ids"/>
+            <field eval="[(6, 0, [ref('hr_rule_1'), ref('hr_rule_2'),ref('hr_rule_3'),ref('hr_rule_4'),ref('hr_rule_5'),ref('hr_rule_6'),ref('hr_rule_7'),ref('hr_rule_8'),ref('hr_rule_9'),ref('hr_rule_10'),ref('hr_rule_11'),ref('hr_rule_12'),ref('hr_rule_13'),ref('hr_rule_14'),ref('hr_rule_15'),ref('hr_rule_16'),ref('hr_rule_17'),ref('hr_rule_18'),ref('hr_rule_19'),ref('hr_rule_20'),ref('hr_rule_21'),ref('hr_rule_22'),ref('hr_rule_23'),ref('hr_rule_24'),ref('hr_rule_25'),ref('hr_rule_26'),ref('hr_rule_27'),ref('hr_rule_28'),ref('hr_rule_33'),ref('hr_rule_34'),ref('hr_rule_35'),ref('hr_rule_36'),ref('hr_rule_37'),ref('hr_rule_38'),ref('hr_rule_38_1'),ref('hr_rule_38_2'),ref('hr_rule_39'),ref('hr_rule_40'),ref('hr_rule_41'),ref('hr_rule_42'),ref('hr_rule_43'),ref('hr_rule_44'),ref('hr_rule_45'),ref('hr_rule_46')])]" name="rule_ids"/>
         </record>
 
 
