@@ -210,7 +210,7 @@ class HrIndicadoresPrevisionales(models.Model):
         self.ensure_one()
         self.update_date = datetime.today()
         try:
-            html_doc = urlopen('https://www.previred.com/web/previred/indicadores-previsionales', timeout=20).read()
+            html_doc = urlopen('https://www.previred.com/indicadores-previsionales', timeout=20).read()
             soup = BeautifulSoup(html_doc, 'html.parser')
 
             letters = soup.find_all("table")
